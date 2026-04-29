@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Баскетбольный клуб "Талант" | Официальный сайт</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0c12;
+            color: #f0f3fa;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1f2c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f47c20;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 12, 18, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(244, 124, 32, 0.3);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+        .logo i {
+            color: #f47c20;
+            font-size: 2rem;
+        }
+        .logo span {
+            background: linear-gradient(135deg, #f47c20, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #eef2ff;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #f47c20;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        /* Кнопки авторизации */
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .auth-btn {
+            background: transparent;
+            border: 1px solid #f47c20;
+            color: #f47c20;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .auth-btn:hover {
+            background: #f47c20;
+            color: #0a0c12;
+        }
+        .auth-btn-reg {
+            background: #f47c20;
+            color: #0a0c12;
+        }
+        .user-welcome {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background: #1e253b;
+            padding: 6px 16px;
+            border-radius: 40px;
+        }
+        .user-welcome span {
+            color: #f47c20;
+            font-weight: 600;
+        }
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #ff8888;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(120deg, #0b0e17 0%, #141824 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('https://placehold.co/1600x900/1e1f2c/2a2e3f?text=BASKETBALL+COURT') center/cover no-repeat;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+        .hero h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+        }
+        .hero h1 .accent {
+            color: #f47c20;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #cbd5ff;
+            margin-bottom: 2rem;
+        }
+        .btn-group {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid #f47c20;
+            padding: 12px 32px;
+            font-weight: 700;
+            border-radius: 40px;
+            color: #f47c20;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #f47c20;
+            color: #0a0c12;
+            border: none;
+        }
+        .btn-primary:hover {
+            background: #e06810;
+            transform: translateY(-3px);
+        }
+        .btn-outline:hover {
+            background: #f47c20;
+            color: #0a0c12;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 100px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #9ca3cf;
+            max-width: 700px;
+            margin: 0 auto 48px auto;
+            font-size: 1.1rem;
+        }
+        .title-decor {
+            width: 80px;
+            height: 4px;
+            background: #f47c20;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        .about-grid {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .about-card {
+            background: #12141e;
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+            flex: 1;
+            min-width: 240px;
+            border: 1px solid #252a3a;
+        }
+        .about-card i {
+            font-size: 3rem;
+            color: #f47c20;
+            margin-bottom: 20px;
+        }
+        .about-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .player-card {
+            background: #11131e;
+            border-radius: 24px;
+            text-align: center;
+            padding: 24px;
+            border: 1px solid #262c3f;
+        }
+        .player-img {
+            font-size: 5rem;
+            color: #f47c20;
+            margin-bottom: 16px;
+        }
+        .player-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+        .player-pos {
+            color: #f47c20;
+            font-weight: 600;
+        }
+
+        .schedule-wrapper {
+            background: #11131e;
+            border-radius: 32px;
+            padding: 8px;
+            border: 1px solid #262c3f;
+            overflow-x: auto;
+        }
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .schedule-table th, .schedule-table td {
+            padding: 18px 16px;
+            text-align: left;
+            border-bottom: 1px solid #252b3c;
+        }
+        .schedule-table th {
+            color: #f47c20;
+        }
+        .badge-home {
+            background: #2b6e3c;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+        .badge-away {
+            background: #8b2c2d;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .contact-info {
+            flex: 1;
+            background: #11131e;
+            border-radius: 28px;
+            padding: 32px;
+            border: 1px solid #252a3a;
+        }
+        .contact-detail {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+        .contact-info i {
+            width: 40px;
+            color: #f47c20;
+            font-size: 1.4rem;
+        }
+        .map-placeholder {
+            flex: 1;
+            background: #1a1e2c;
+            border-radius: 28px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid #2d3348;
+        }
+        .map-placeholder i {
+            font-size: 4rem;
+            color: #f47c20;
+        }
+
+        footer {
+            background: #07090e;
+            padding: 40px 0;
+            text-align: center;
+            color: #7e85ae;
+        }
+
+        /* Модальные окна */
+        .modal, .auth-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+        }
+        .modal-content, .auth-modal-content {
+            background: #0f121e;
+            margin: 50px auto;
+            max-width: 900px;
+            width: 90%;
+            border-radius: 32px;
+            border: 1px solid #f47c20;
+        }
+        .auth-modal-content {
+            max-width: 450px;
+            margin: 80px auto;
+        }
+        .modal-header, .auth-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px;
+            border-bottom: 1px solid #252a3a;
+        }
+        .modal-header h2, .auth-modal-header h2 {
+            color: #f47c20;
+            margin: 0;
+        }
+        .close-modal, .close-auth-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+        .close-modal:hover, .close-auth-modal:hover {
+            color: #f47c20;
+        }
+        .modal-body {
+            padding: 24px 28px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .auth-form {
+            padding: 28px;
+        }
+        .auth-form input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            background: #1a1e2c;
+            border: 1px solid #2d3348;
+            border-radius: 16px;
+            color: white;
+            font-size: 1rem;
+        }
+        .auth-submit {
+            width: 100%;
+            background: #f47c20;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .auth-error {
+            color: #ff8888;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            color: #9ca3cf;
+        }
+        .auth-switch a {
+            color: #f47c20;
+            cursor: pointer;
+        }
+        .roster-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .roster-item {
+            display: flex;
+            justify-content: space-between;
+            background: #1a1e2c;
+            padding: 12px 20px;
+            border-radius: 16px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 860px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #0f111b;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                padding: 24px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        #playersList button {
+    transition: 0.2s;
+}
+#playersList button:hover {
+    transform: scale(1.02);
+}
+        </style>
+     <!-- Админ-панель (видна только админу) -->
+<div id="adminPanel" class="admin-panel" style="display: none;">
+    <div class="admin-container">
+        <div class="admin-header">
+            <h2><i class="fas fa-shield-alt"></i> Админ-панель</h2>
+            <button class="close-admin-btn" id="closeAdminPanel">&times;</button>
+        </div>
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="users">👥 Пользователи</button>
+            <button class="tab-btn" data-tab="players">🏀 Игроки</button>
+            <button class="tab-btn" data-tab="schedule">📅 Расписание</button>
+            <button class="tab-btn" data-tab="logs">📋 Логи</button>
+        </div>
+
+        <!-- Вкладка пользователей -->
+        <div id="usersTab" class="tab-content active">
+            <div id="usersList"></div>
+        </div>
+
+        <!-- Вкладка игроков -->
+        <div id="playersTab" class="tab-content">
+    <form id="addPlayerForm">
+        <input type="text" id="playerName" placeholder="Имя игрока" required>
+        <input type="text" id="playerPosition" placeholder="Амплуа" required>
+        <input type="number" id="playerNumber" placeholder="Номер" required>
+        <input type="text" id="playerStats" placeholder="Статистика (например: Очки: 18.2, Ассисты: 7.4)">
+        <button type="submit">➕ Добавить игрока</button>
+    </form>
+    
+    <h3 style="color: #f47c20; margin: 20px 0 15px 0;">📋 Список игроков</h3>
+    <div id="playersList"></div>
+</div>
+
+        <!-- Вкладка расписания -->
+        <div id="scheduleTab" class="tab-content">
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: #f47c20; margin-bottom: 15px;">➕ Добавить матч</h3>
+                <form id="addMatchForm" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" id="matchDate" placeholder="Дата (например: 25 мая, 19:00)" required style="background:#1a1e2c; border:1px solid #2d3348; padding:10px; border-radius:8px; color:white; flex:1;">
+                    <input type="text" id="matchOpponent" placeholder="Соперник" required style="background:#1a1e2c; border:1px solid #2d3348; padding:10px; border-radius:8px; color:white; flex:1;">
+                    <select id="matchLocation" style="background:#1a1e2c; border:1px solid #2d3348; padding:10px; border-radius:8px; color:white;">
+                        <option value="Дома">Дома</option>
+                        <option value="В гостях">В гостях</option>
+                    </select>
+                    <input type="text" id="matchVenue" placeholder="Арена (стадион)" style="background:#1a1e2c; border:1px solid #2d3348; padding:10px; border-radius:8px; color:white; flex:1;">
+                    <input type="text" id="matchScore" placeholder="Счет (например: 87:79 Победа)" style="background:#1a1e2c; border:1px solid #2d3348; padding:10px; border-radius:8px; color:white; flex:1;">
+                    <button type="submit" style="background:#f47c20; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">➕ Добавить</button>
+                </form>
+            </div>
+            <div id="scheduleList"></div>
+        </div>
+
+        <!-- Вкладка логов -->
+        <div id="logsTab" class="tab-content">
+            <div id="logsList"></div>
+        </div>
+    </div>
+</div>
+<!-- Кнопка открытия админ-панели (только для админа) -->
+<div id="adminBtn" style="display: none; position: fixed; bottom: 20px; right: 20px; z-index: 999;">
+    <button class="admin-toggle-btn">
+        <i class="fas fa-crown"></i> Админ-панель
+    </button>
+</div>
+
+<!-- Стили для админ-панели -->
+<style>
+.admin-panel {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+}
+.admin-container {
+    background: #0f121e;
+    margin: 50px auto;
+    max-width: 1000px;
+    width: 90%;
+    border-radius: 32px;
+    border: 2px solid #f47c20;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 28px;
+    border-bottom: 1px solid #252a3a;
+}
+.admin-header h2 {
+    color: #f47c20;
+    margin: 0;
+}
+.close-admin-btn {
+    font-size: 2rem;
+    cursor: pointer;
+    color: #aaa;
+    background: none;
+    border: none;
+}
+.close-admin-btn:hover {
+    color: #f47c20;
+}
+.admin-tabs {
+    display: flex;
+    gap: 10px;
+    padding: 20px 28px 0;
+    border-bottom: 1px solid #252a3a;
+}
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    color: #9ca3cf;
+    cursor: pointer;
+    border-radius: 8px;
+}
+.tab-btn.active {
+    background: #f47c20;
+    color: #0a0c12;
+}
+.tab-content {
+    display: none;
+    padding: 28px;
+}
+.tab-content.active {
+    display: block;
+}
+#usersList table, #logsList table {
+    width: 100%;
+    border-collapse: collapse;
+}
+#usersList th, #usersList td,
+#logsList th, #logsList td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #252a3a;
+}
+#usersList th {
+    color: #f47c20;
+}
+.role-badge {
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.8rem;
+}
+.role-admin {
+    background: #8b2c2d;
+    color: white;
+}
+.role-user {
+    background: #2b6e3c;
+    color: white;
+}
+.delete-user {
+    background: #8b2c2d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.admin-toggle-btn {
+    background: #f47c20;
+    color: #0a0c12;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+}
+#addPlayerForm {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+#addPlayerForm input {
+    background: #1a1e2c;
+    border: 1px solid #2d3348;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    flex: 1;
+}
+#addPlayerForm button {
+    background: #f47c20;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-basketball-ball"></i>
+            <span>TALANT</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home" class="nav-link">Главная</a></li>
+            <li><a href="#about" class="nav-link">О клубе</a></li>
+            <li><a href="#team" class="nav-link">Команда</a></li>
+            <li><a href="#schedule" class="nav-link">Расписание</a></li>
+            <li><a href="#contact" class="nav-link">Контакты</a></li>
+            <li>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="auth-btn" id="loginBtn">Вход</button>
+                    <button class="auth-btn auth-btn-reg" id="registerBtn">Регистрация</button>
+                </div>
+                <div class="user-welcome" id="userWelcome">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="userName"></span>
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+                </div>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Добро пожаловать в <span class="accent">«Талант»</span><br>Мастерство. Тактика. Победа.</h1>
+            <p>Официальный сайт баскетбольного клуба «Талант». Присоединяйся к семье чемпионов!</p>
+            <div class="btn-group">
+                <a href="#schedule" class="btn btn-primary"><i class="fas fa-calendar-alt"></i> Расписание матчей</a>
+                <a href="#contact" class="btn btn-outline">Стать частью клуба</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <div class="section-title">О баскетбольном клубе</div>
+        <div class="title-decor"></div>
+        <div class="about-grid">
+            <div class="about-card"><i class="fas fa-trophy"></i><h3>10+ титулов</h3><p>Чемпионы городской лиги</p></div>
+            <div class="about-card"><i class="fas fa-chalkboard-user"></i><h3>Топ-тренеры</h3><p>Профессиональный штаб</p></div>
+            <div class="about-card"><i class="fas fa-hand-fist"></i><h3>Академия</h3><p>Школа баскетбола для детей</p></div>
+            <div class="about-card"><i class="fas fa-heart"></i><h3>Фанаты</h3><p>Преданная армия болельщиков</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="team" style="background: #0c0e16;">
+    <div class="container">
+        <div class="section-title">Основной состав</div>
+        <div class="title-decor"></div>
+        <div class="section-sub">Наши лидеры на паркете — характер, мастерство и командный дух</div>
+        <div class="team-grid" id="teamGrid">
+            <!-- Игроки загружаются из базы данных -->
+            <div style="text-align: center; padding: 50px;">Загрузка...</div>
+        </div>
+        <div style="text-align: center; margin-top: 48px;">
+            <button onclick="openRosterModal()" class="btn btn-outline"><i class="fas fa-users"></i> Весь состав и тренерский штаб</button>
+        </div>
+    </div>
+</section>
+
+<section id="schedule">
+    <div class="container">
+        <div class="section-title">Календарь матчей</div>
+        <div class="schedule-wrapper">
+            <table class="schedule-table">
+                <thead><tr><th>Дата</th><th>Соперник</th><th>Место</th><th>Счет</th></tr></thead>
+                <tbody>
+                    <tr><td>15 апреля, 19:00</td><td>«Динамо-Юг»</td><td><span class="badge-home">Дома</span></td><td class="score">87:79 Победа</td></tr>
+                    <tr><td>22 апреля, 18:30</td><td>«Северный ветер»</td><td><span class="badge-away">В гостях</span></td><td class="score">94:101 Победа</td></tr>
+                    <tr><td>10 мая, 17:00</td><td>«Урал-Баскет»</td><td><span class="badge-home">Дома</span></td><td>Матч дня</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <div class="section-title">Свяжитесь с нами</div>
+        <div class="contact-flex">
+            <div class="contact-info">
+                <div class="contact-detail"><i class="fas fa-map-marker-alt"></i><div><strong>Адрес</strong><br>г. Краснодар, ул. Дзержинского 155/1</div></div>
+                <div class="contact-detail"><i class="fas fa-phone-alt"></i><div><strong>Телефон</strong><br>+7 (993) 228-51-17</div></div>
+                <div class="contact-detail"><i class="fas fa-envelope"></i><div><strong>Email</strong><br>bctalant@mail.ru</div></div>
+            </div>
+            <div class="map-placeholder">
+                <i class="fas fa-map"></i>
+                <h3>Арена «Талант»</h3>
+                <p>Вместимость: 1000 зрителей<br>Бесплатная парковка</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Баскетбольный клуб «Талант». Все права защищены.</p>
+    </div>
+</footer>
+
+<!-- Модальное окно состава -->
+<div id="rosterModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h2><i class="fas fa-basketball-ball"></i> Состав БК «Талант»</h2><span class="close-modal">&times;</span></div>
+        <div class="modal-body">
+            <div class="roster-list"><div class="roster-item"><span>Николай Гладилин</span><span>Разыгрывающий №7</span></div>
+            <div class="roster-item"><span>Илья Соколов</span><span>Атакующий защитник №23</span></div>
+            <div class="roster-item"><span>Мирон Эргешов</span><span>Лёгкий форвард №11</span></div>
+            <div class="roster-item"><span>Геращенко Артем</span><span>Лёгкий форвард №23</span></div>
+            <div class="roster-item"><span>Никита Белоусов</span><span>Тяжёлый форвард №34</span></div>
+            <div class="roster-item"><span>Роман Гайслер</span><span>Центровой №15</span></div>
+            <div class="roster-item"><span>Сергей Иванов</span><span>Главный тренер</span></div>
+            <div class="roster-item"><span>Андрей Чернов</span><span>Ассистент тренера</span></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно входа -->
+<div id="loginModal" class="auth-modal">
+    <div class="auth-modal-content">
+        <div class="auth-modal-header"><h2><i class="fas fa-sign-in-alt"></i> Вход</h2><span class="close-auth-modal" data-modal="loginModal">&times;</span></div>
+        <div class="auth-form">
+            <input type="email" id="loginEmail" placeholder="Email">
+            <input type="password" id="loginPassword" placeholder="Пароль">
+            <div class="auth-error" id="loginError">Неверный email или пароль</div>
+            <button class="auth-submit" id="submitLogin">Войти</button>
+            <div class="auth-switch">Нет аккаунта? <a id="switchToRegister">Зарегистрироваться</a></div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно регистрации -->
+<div id="registerModal" class="auth-modal">
+    <div class="auth-modal-content">
+        <div class="auth-modal-header"><h2><i class="fas fa-user-plus"></i> Регистрация</h2><span class="close-auth-modal" data-modal="registerModal">&times;</span></div>
+        <div class="auth-form">
+            <input type="text" id="regName" placeholder="Ваше имя">
+            <input type="email" id="regEmail" placeholder="Email">
+            <input type="password" id="regPassword" placeholder="Пароль (мин. 4 символа)">
+            <div class="auth-error" id="registerError"></div>
+            <button class="auth-submit" id="submitRegister">Зарегистрироваться</button>
+            <div class="auth-switch">Уже есть аккаунт? <a id="switchToLogin">Войти</a></div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Мобильное меню
+    const mobileBtn = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    if (mobileBtn) {
+        mobileBtn.onclick = function() { navLinks.classList.toggle('active'); };
+    }
+
+    // Модальное окно состава
+    window.openRosterModal = function() {
+        document.getElementById('rosterModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    };
+    
+    const closeModalBtn = document.querySelector('.close-modal');
+    if (closeModalBtn) {
+        closeModalBtn.onclick = function() {
+            document.getElementById('rosterModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        };
+    }
+    
+    window.onclick = function(event) {
+        if (event.target === document.getElementById('rosterModal')) {
+            document.getElementById('rosterModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        if (event.target === loginModal) closeModalFunc(loginModal);
+        if (event.target === registerModal) closeModalFunc(registerModal);
+    };
+
+    // ========== АВТОРИЗАЦИЯ ==========
+    const loginModal = document.getElementById('loginModal');
+    const registerModal = document.getElementById('registerModal');
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const authButtons = document.getElementById('authButtons');
+    const userWelcome = document.getElementById('userWelcome');
+    const userNameSpan = document.getElementById('userName');
+
+    function openModal(modal) {
+        if (modal) { modal.style.display = 'block'; document.body.style.overflow = 'hidden'; }
+    }
+    function closeModalFunc(modal) {
+        if (modal) { modal.style.display = 'none'; document.body.style.overflow = 'auto'; }
+    }
+
+    if (loginBtn) loginBtn.onclick = function() { openModal(loginModal); };
+    if (registerBtn) registerBtn.onclick = function() { openModal(registerModal); };
+
+    document.querySelectorAll('.close-auth-modal').forEach(function(btn) {
+        btn.onclick = function() {
+            closeModalFunc(document.getElementById(this.getAttribute('data-modal')));
+        };
+    });
+
+    document.getElementById('switchToRegister').onclick = function(e) {
+        e.preventDefault(); closeModalFunc(loginModal); openModal(registerModal);
+    };
+    document.getElementById('switchToLogin').onclick = function(e) {
+        e.preventDefault(); closeModalFunc(registerModal); openModal(loginModal);
+    };
+
+    // ========== ОБНОВЛЕНИЕ UI (С РОЛЬЮ) ==========
+    function updateAuthUI() {
+        fetch('api/check-auth.php')
+            .then(response => response.json())
+            .then(data => {
+                const adminBtn = document.getElementById('adminBtn');
+                if (data.authenticated) {
+                    authButtons.style.display = 'none';
+                    userWelcome.style.display = 'flex';
+                    userNameSpan.textContent = data.user.name;
+                    
+                    // Показываем админ-панель только если роль admin
+                    if (data.user.role === 'admin' && adminBtn) {
+                        adminBtn.style.display = 'block';
+                    } else if (adminBtn) {
+                        adminBtn.style.display = 'none';
+                    }
+                } else {
+                    authButtons.style.display = 'flex';
+                    userWelcome.style.display = 'none';
+                    if (adminBtn) adminBtn.style.display = 'none';
+                }
+            })
+            .catch(error => console.error('Ошибка:', error));
+    }
+
+    // Регистрация
+    document.getElementById('submitRegister').onclick = function() {
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const errorDiv = document.getElementById('registerError');
+
+        if (!name || !email || !password || password.length < 4) {
+            errorDiv.textContent = 'Заполните все поля (пароль минимум 4 символа)';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        fetch('api/register.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, email: email, password: password })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                closeModalFunc(registerModal);
+                updateAuthUI();
+                document.getElementById('regName').value = '';
+                document.getElementById('regEmail').value = '';
+                document.getElementById('regPassword').value = '';
+                alert('✅ ' + data.message);
+            } else {
+                errorDiv.textContent = data.message;
+                errorDiv.style.display = 'block';
+            }
+        })
+        .catch(error => {
+            errorDiv.textContent = '❌ Ошибка соединения с сервером';
+            errorDiv.style.display = 'block';
+        });
+    };
+
+    // Вход
+    document.getElementById('submitLogin').onclick = function() {
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const errorDiv = document.getElementById('loginError');
+
+        fetch('api/login.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, password: password })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                closeModalFunc(loginModal);
+                updateAuthUI();
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            } else {
+                errorDiv.textContent = data.message;
+                errorDiv.style.display = 'block';
+            }
+        })
+        .catch(error => {
+            errorDiv.textContent = '❌ Ошибка соединения с сервером';
+            errorDiv.style.display = 'block';
+        });
+    };
+
+    // Выход
+    if (logoutBtn) {
+        logoutBtn.onclick = function() {
+            fetch('api/logout.php')
+                .then(() => updateAuthUI());
+        };
+    }
+
+    //  АДМИН-ПАНЕЛЬ 
+    function loadAdminPanel() {
+        fetch('api/check-auth.php')
+            .then(res => res.json())
+            .then(data => {
+                if (data.user?.role !== 'admin') return;
+                
+                // Загрузка пользователей
+                fetch('api/get-users.php')
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success && data.users) {
+                            let html = '<table style="width:100%; border-collapse:collapse;">';
+                            html += '<thead><tr style="border-bottom:1px solid #252a3a;">';
+                            html += '<th style="padding:10px; text-align:left;">ID</th>';
+                            html += '<th style="padding:10px; text-align:left;">Имя</th>';
+                            html += '<th style="padding:10px; text-align:left;">Email</th>';
+                            html += '<th style="padding:10px; text-align:left;">Роль</th>';
+                            html += '<th style="padding:10px; text-align:left;">Действия</th>';
+                            html += '</tr></thead><tbody>';
+                            
+                            data.users.forEach(user => {
+                                html += `<tr style="border-bottom:1px solid #252a3a;">
+                                    <td style="padding:10px;">${user.id}</td>
+                                    <td style="padding:10px;">${escapeHtml(user.name)}</td>
+                                    <td style="padding:10px;">${escapeHtml(user.email)}</td>
+                                    <td style="padding:10px;"><span class="role-badge role-${user.role}">${user.role === 'admin' ? 'Админ' : 'Пользователь'}</span></td>
+                                    <td style="padding:10px;">
+                                        <select onchange="changeRole(${user.id}, this.value)" style="background:#1a1e2c; border:1px solid #2d3348; padding:5px; border-radius:6px; color:white; margin-right:5px;">
+                                            <option value="user" ${user.role === 'user' ? 'selected' : ''}>Пользователь</option>
+                                            <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Админ</option>
+                                        </select>
+                                        <button onclick="deleteUser(${user.id})" class="delete-user">🗑 Удалить</button>
+                                    </td>
+                                </tr>`;
+                            });
+                            
+                            html += '</tbody></table>';
+                            document.getElementById('usersList').innerHTML = html;
+                        } else {
+                            document.getElementById('usersList').innerHTML = '<p style="color:#ff8888;">Нет пользователей или ошибка загрузки</p>';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Ошибка загрузки пользователей:', error);
+                        document.getElementById('usersList').innerHTML = '<p style="color:#ff8888;">Ошибка загрузки пользователей</p>';
+                    });
+                
+                // Загрузка логов
+                fetch('api/get-logs.php')
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success && data.logs) {
+                            let html = '<table style="width:100%; border-collapse:collapse;">';
+                            html += '<thead><tr style="border-bottom:1px solid #252a3a;">';
+                            html += '<th style="padding:10px; text-align:left;">Дата</th>';
+                            html += '<th style="padding:10px; text-align:left;">Пользователь</th>';
+                            html += '<th style="padding:10px; text-align:left;">Действие</th>';
+                            html += '<th style="padding:10px; text-align:left;">IP</th>';
+                            html += '</tr></thead><tbody>';
+                            
+                            data.logs.forEach(log => {
+                                html += `<tr style="border-bottom:1px solid #252a3a;">
+                                    <td style="padding:10px;">${log.created_at}</td>
+                                    <td style="padding:10px;">${escapeHtml(log.user_name || 'Гость')}</td>
+                                    <td style="padding:10px;">${escapeHtml(log.action)}</td>
+                                    <td style="padding:10px;">${log.ip_address}</td>
+                                </tr>`;
+                            });
+                            
+                            html += '</tbody></table>';
+                            document.getElementById('logsList').innerHTML = html;
+                        }
+                    });
+                
+                // Загрузка списка игроков
+                loadPlayersList();
+                
+                // Загрузка расписания
+                loadSchedule();
+            })
+            .catch(error => console.error('Ошибка проверки авторизации:', error));
+    }
+//  ФУНКЦИИ ДЛЯ УПРАВЛЕНИЯ ПОЛЬЗОВАТЕЛЯМИ
+    window.changeRole = function(userId, newRole) {
+        fetch('api/update-user-role.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ user_id: userId, role: newRole })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ Роль пользователя изменена');
+                loadAdminPanel(); // Обновляем панель
+            } else {
+                alert('❌ Ошибка: ' + (data.message || 'Неизвестная ошибка'));
+            }
+        })
+        .catch(error => {
+            alert('❌ Ошибка соединения: ' + error);
+        });
+    };
+
+    window.deleteUser = function(userId) {
+        if (confirm('⚠️ Вы уверены, что хотите удалить этого пользователя? Это действие нельзя отменить!')) {
+            fetch('api/delete-user.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: userId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✅ Пользователь удален');
+                    loadAdminPanel(); // Обновляем панель
+                } else {
+                    alert('❌ Ошибка: ' + (data.message || 'Неизвестная ошибка'));
+                }
+            })
+            .catch(error => {
+                alert('❌ Ошибка соединения: ' + error);
+            });
+        }
+    };
+    // Открытие/закрытие админ-панели
+    const adminBtnElement = document.getElementById('adminBtn');
+    const adminPanel = document.getElementById('adminPanel');
+    const closeAdminBtn = document.getElementById('closeAdminPanel');
+    
+    if (adminBtnElement) {
+        adminBtnElement.addEventListener('click', function() {
+            adminPanel.style.display = 'block';
+            loadAdminPanel();
+        });
+    }
+    if (closeAdminBtn) {
+        closeAdminBtn.addEventListener('click', function() {
+            adminPanel.style.display = 'none';
+        });
+    }
+
+    // Переключение вкладок
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            document.getElementById(this.dataset.tab + 'Tab').classList.add('active');
+        });
+    });
+
+    // Добавление игрока
+    const addPlayerForm = document.getElementById('addPlayerForm');
+    if (addPlayerForm) {
+        addPlayerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            fetch('api/add-player.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: document.getElementById('playerName').value,
+                    position: document.getElementById('playerPosition').value,
+                    number: document.getElementById('playerNumber').value,
+                    stats: document.getElementById('playerStats').value
+                })
+            }).then(() => {
+                alert('Игрок добавлен');
+                e.target.reset();
+            });
+        });
+    }
+
+    // Запуск проверки авторизации
+    updateAuthUI();
+});
+
+// ЗАГРУЗКА ИГРОКОВ ИЗ БАЗЫ ДАННЫХ 
+function loadPlayers() {
+    fetch('api/get-players.php')
+        .then(res => res.json())
+        .then(data => {
+            if (data.success && data.players.length > 0) {
+                let html = '';
+                
+                // Массив иконок для разных амплуа
+                const icons = {
+                    'Разыгрывающий': 'fa-user-astronaut',
+                    'Атакующий защитник': 'fa-dumbbell',
+                    'Легкий форвард': 'fa-bolt',
+                    'Тяжелый форвард': 'fa-crown',
+                    'Центровой': 'fa-mountain'
+                };
+                
+                data.players.forEach(player => {
+                    const iconClass = icons[player.position] || 'fa-user';
+                    html += `
+                        <div class="player-card">
+                            <div class="player-img"><i class="fas ${iconClass}"></i></div>
+                            <h3>${escapeHtml(player.name)}</h3>
+                            <div class="player-pos">${escapeHtml(player.position)} | №${player.number}</div>
+                            <div class="player-stats">${escapeHtml(player.stats || '')}</div>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('teamGrid').innerHTML = html;
+            } else {
+                document.getElementById('teamGrid').innerHTML = '<div style="text-align: center; padding: 50px;">Нет данных об игроках</div>';
+            }
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки игроков:', error);
+            document.getElementById('teamGrid').innerHTML = '<div style="text-align: center; padding: 50px;">Ошибка загрузки состава</div>';
+        });
+}
+// Загрузка основного расписания на главной странице
+function loadMainSchedule() {
+    fetch('api/get-schedule.php')
+        .then(res => res.json())
+        .then(data => {
+            if (data.success && data.schedule && data.schedule.length > 0) {
+                let html = '<table class="schedule-table"><thead><tr><th>Дата</th><th>Соперник</th><th>Место</th><th>Счет</th></tr></thead><tbody>';
+                data.schedule.forEach(match => {
+                    const badgeClass = match.location === 'Дома' ? 'badge-home' : 'badge-away';
+                    html += `<tr>
+                        <td style="padding:18px 16px;">${escapeHtml(match.date)}</td>
+                        <td style="padding:18px 16px;">${escapeHtml(match.opponent)}</td>
+                        <td style="padding:18px 16px;"><span class="${badgeClass}">${escapeHtml(match.location)}</span> · ${escapeHtml(match.venue || '')}</td>
+                        <td class="score" style="padding:18px 16px;">${escapeHtml(match.score || '— : —')}</td>
+                    </tr>`;
+                });
+                html += '</tbody><table>';
+                document.querySelector('.schedule-wrapper').innerHTML = html;
+            }
+        });
+}
+// Функция для защиты от XSS
+function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+    });
+}
+
+// Вызываем загрузку игроков при загрузке страницы
+loadPlayers();
+// УПРАВЛЕНИЕ ИГРОКАМИ В АДМИН-ПАНЕЛИ 
+function loadPlayersList() {
+    fetch('api/get-players.php')
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                let html = '<table style="width:100%; border-collapse:collapse;">';
+                html += '<thead><tr style="border-bottom:1px solid #252a3a;">';
+                html += '<th style="padding:10px; text-align:left;">ID</th>';
+                html += '<th style="padding:10px; text-align:left;">Имя</th>';
+                html += '<th style="padding:10px; text-align:left;">Амплуа</th>';
+                html += '<th style="padding:10px; text-align:left;">Номер</th>';
+                html += '<th style="padding:10px; text-align:left;">Статистика</th>';
+                html += '<th style="padding:10px; text-align:left;">Действия</th>';
+                html += '</tr></thead><tbody>';
+                
+                data.players.forEach(player => {
+                    html += `<tr style="border-bottom:1px solid #252a3a;" id="player-row-${player.id}">
+                        <td style="padding:10px;">${player.id}</td>
+                        <td style="padding:10px;" id="player-name-${player.id}">${escapeHtml(player.name)}</td>
+                        <td style="padding:10px;" id="player-position-${player.id}">${escapeHtml(player.position)}</td>
+                        <td style="padding:10px;" id="player-number-${player.id}">${player.number}</td>
+                        <td style="padding:10px;" id="player-stats-${player.id}">${escapeHtml(player.stats || '-')}</td>
+                        <td style="padding:10px;">
+                            <button onclick="editPlayer(${player.id})" style="background:#2b6e3c; border:none; padding:5px 12px; border-radius:6px; cursor:pointer; margin-right:5px;">✏️ Редакт.</button>
+                            <button onclick="deletePlayer(${player.id})" style="background:#8b2c2d; border:none; padding:5px 12px; border-radius:6px; cursor:pointer;">🗑 Удалить</button>
+                        </td>
+                     </tr>`;
+                });
+                
+                html += '</tbody></table>';
+                document.getElementById('playersList').innerHTML = html;
+            }
+        });
+}
+// Редактирование игрока
+window.editPlayer = function(id) {
+    // Получаем текущие значения
+    const nameCell = document.getElementById(`player-name-${id}`);
+    const positionCell = document.getElementById(`player-position-${id}`);
+    const numberCell = document.getElementById(`player-number-${id}`);
+    const statsCell = document.getElementById(`player-stats-${id}`);
+    const row = document.getElementById(`player-row-${id}`);
+    
+    const currentName = nameCell.innerText;
+    const currentPosition = positionCell.innerText;
+    const currentNumber = numberCell.innerText;
+    const currentStats = statsCell.innerText === '-' ? '' : statsCell.innerText;
+    
+    // Заменяем ячейки на поля ввода
+    nameCell.innerHTML = `<input type="text" id="edit-name-${id}" value="${escapeHtml(currentName)}" style="background:#1a1e2c; border:1px solid #2d3348; padding:5px; border-radius:6px; color:white; width:100%;">`;
+    positionCell.innerHTML = `<input type="text" id="edit-position-${id}" value="${escapeHtml(currentPosition)}" style="background:#1a1e2c; border:1px solid #2d3348; padding:5px; border-radius:6px; color:white; width:100%;">`;
+    numberCell.innerHTML = `<input type="number" id="edit-number-${id}" value="${currentNumber}" style="background:#1a1e2c; border:1px solid #2d3348; padding:5px; border-radius:6px; color:white; width:100%;">`;
+    statsCell.innerHTML = `<input type="text" id="edit-stats-${id}" value="${escapeHtml(currentStats)}" placeholder="Статистика" style="background:#1a1e2c; border:1px solid #2d3348; padding:5px; border-radius:6px; color:white; width:100%;">`;
+    
+    // Заменяем кнопки
+    const actionsCell = row.cells[5];
+    actionsCell.innerHTML = `
+        <button onclick="savePlayer(${id})" style="background:#2b6e3c; border:none; padding:5px 12px; border-radius:6px; cursor:pointer; margin-right:5px;">💾 Сохранить</button>
+        <button onclick="cancelEdit(${id})" style="background:#8b2c2d; border:none; padding:5px 12px; border-radius:6px; cursor:pointer;">❌ Отмена</button>
+    `;
+};
+
+// Сохранение изменений игрока
+window.savePlayer = function(id) {
+    const newName = document.getElementById(`edit-name-${id}`).value;
+    const newPosition = document.getElementById(`edit-position-${id}`).value;
+    const newNumber = document.getElementById(`edit-number-${id}`).value;
+    const newStats = document.getElementById(`edit-stats-${id}`).value;
+    
+    if (!newName || !newPosition || !newNumber) {
+        alert('❌ Заполните имя, амплуа и номер');
+        return;
+    }
+    
+    fetch('api/update-player.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            id: id,
+            name: newName,
+            position: newPosition,
+            number: newNumber,
+            stats: newStats
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert('✅ ' + data.message);
+            loadPlayersList(); // Обновляем список
+            loadPlayers(); // Обновляем основную страницу
+        } else {
+            alert('❌ Ошибка: ' + data.message);
+        }
+    })
+    .catch(error => {
+        alert('❌ Ошибка соединения: ' + error);
+    });
+};
+
+// Отмена редактирования
+window.cancelEdit = function(id) {
+    loadPlayersList(); // Просто перезагружаем список
+};
+// Удаление игрока
+window.deletePlayer = function(id) {
+    if (confirm('Удалить игрока?')) {
+        fetch('api/delete-player.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ Игрок удален');
+                loadPlayersList();
+                loadPlayers(); // Обновляем основную страницу
+            } else {
+                alert('❌ Ошибка: ' + data.message);
+            }
+        });
+    }
+};
+
+// Обновляем добавление игрока
+const addPlayerForm = document.getElementById('addPlayerForm');
+if (addPlayerForm) {
+    addPlayerForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('playerName').value;
+        const position = document.getElementById('playerPosition').value;
+        const number = document.getElementById('playerNumber').value;
+        const stats = document.getElementById('playerStats').value;
+        
+        fetch('api/add-player.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, position, number, stats })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ ' + data.message);
+                addPlayerForm.reset();
+                loadPlayersList();
+                loadPlayers(); // Обновляем основную страницу
+            } else {
+                alert('❌ Ошибка: ' + data.message);
+            }
+        });
+    });
+}
+const addMatchForm = document.getElementById('addMatchForm');
+    if (addMatchForm) {
+        addMatchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const date = document.getElementById('matchDate').value;
+            const opponent = document.getElementById('matchOpponent').value;
+            const location = document.getElementById('matchLocation').value;
+            const venue = document.getElementById('matchVenue').value || 'Арена «Талант»';
+            const score = document.getElementById('matchScore').value || '';
+            
+            if (!date || !opponent) {
+                alert('❌ Заполните дату и соперника');
+                return;
+            }
+            
+            fetch('api/add-match.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    date: date, 
+                    opponent: opponent, 
+                    location: location, 
+                    venue: venue, 
+                    score: score, 
+                    is_home: location === 'Дома' ? 1 : 0 
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✅ ' + data.message);
+                    addMatchForm.reset();
+                    loadSchedule(); // Обновляем расписание в админ-панели
+                    loadMainSchedule(); // Обновляем расписание на главной
+                } else {
+                    alert('❌ Ошибка: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка:', error);
+                alert('❌ Ошибка соединения: ' + error);
+            });
+        });
+    }
+// УПРАВЛЕНИЕ РАСПИСАНИЕМ 
+
+// Загрузка расписания в админ-панели
+function loadSchedule() {
+    fetch('api/get-schedule.php')
+        .then(res => res.json())
+        .then(data => {
+            if (data.success && data.schedule) {
+                let html = '<table style="width:100%; border-collapse:collapse;">';
+                html += '<thead><tr style="border-bottom:1px solid #252a3a;">';
+                html += '<th style="padding:10px; text-align:left;">Дата</th>';
+                html += '<th style="padding:10px; text-align:left;">Соперник</th>';
+                html += '<th style="padding:10px; text-align:left;">Место</th>';
+                html += '<th style="padding:10px; text-align:left;">Счет</th>';
+                html += '<th style="padding:10px; text-align:left;">Действия</th>';
+                html += '</tr></thead><tbody>';
+                
+                data.schedule.forEach(match => {
+                    html += `<tr style="border-bottom:1px solid #252a3a;">
+                        <td style="padding:10px;"><input type="text" id="date_${match.id}" value="${escapeHtml(match.date)}" style="background:#1a1e2c; border:1px solid #2d3348; padding:8px; border-radius:6px; color:white; width:100%;"></td>
+                        <td style="padding:10px;"><input type="text" id="opponent_${match.id}" value="${escapeHtml(match.opponent)}" style="background:#1a1e2c; border:1px solid #2d3348; padding:8px; border-radius:6px; color:white; width:100%;"></td>
+                        <td style="padding:10px;">
+                            <select id="location_${match.id}" style="background:#1a1e2c; border:1px solid #2d3348; padding:8px; border-radius:6px; color:white; width:100%;">
+                                <option value="Дома" ${match.location === 'Дома' ? 'selected' : ''}>Дома</option>
+                                <option value="В гостях" ${match.location === 'В гостях' ? 'selected' : ''}>В гостях</option>
+                            </select>
+                        </td>
+                        <td style="padding:10px;"><input type="text" id="score_${match.id}" value="${escapeHtml(match.score || '')}" placeholder="Счет" style="background:#1a1e2c; border:1px solid #2d3348; padding:8px; border-radius:6px; color:white; width:100%;"></td>
+                        <td style="padding:10px;">
+                            <button onclick="updateMatch(${match.id})" style="background:#2b6e3c; border:none; padding:5px 12px; border-radius:6px; cursor:pointer; margin-right:5px;">💾 Сохранить</button>
+                            <button onclick="deleteMatch(${match.id})" style="background:#8b2c2d; border:none; padding:5px 12px; border-radius:6px; cursor:pointer;">🗑 Удалить</button>
+                        </td>
+                    </tr>`;
+                });
+                
+                html += '</tbody></table>';
+                document.getElementById('scheduleList').innerHTML = html;
+            } else {
+                document.getElementById('scheduleList').innerHTML = '<p style="color:#ff8888;">Нет расписания или ошибка загрузки</p>';
+            }
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки расписания:', error);
+            document.getElementById('scheduleList').innerHTML = '<p style="color:#ff8888;">Ошибка загрузки расписания</p>';
+        });
+}
+
+// Обновление матча
+window.updateMatch = function(id) {
+    const date = document.getElementById(`date_${id}`).value;
+    const opponent = document.getElementById(`opponent_${id}`).value;
+    const location = document.getElementById(`location_${id}`).value;
+    const score = document.getElementById(`score_${id}`).value;
+    
+    fetch('api/update-match.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+            id: id, 
+            date: date, 
+            opponent: opponent, 
+            location: location, 
+            score: score, 
+            venue: 'Арена «Талант»', 
+            is_home: location === 'Дома' ? 1 : 0 
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert('✅ Матч обновлен');
+            loadSchedule();
+            loadMainSchedule();
+        } else {
+            alert('❌ Ошибка: ' + (data.message || 'Неизвестная ошибка'));
+        }
+    })
+    .catch(error => {
+        alert('❌ Ошибка соединения: ' + error);
+    });
+};
+    
+// Удаление матча
+window.deleteMatch = function(id) {
+    if (confirm('Удалить этот матч?')) {
+        fetch('api/delete-match.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ Матч удален');
+                loadSchedule();
+                loadMainSchedule();
+            } else {
+                alert('❌ Ошибка: ' + (data.message || 'Неизвестная ошибка'));
+            }
+        })
+        .catch(error => {
+            alert('❌ Ошибка соединения: ' + error);
+        });
+    }
+};
+</script>
+</script>
+</body>
+</html>
